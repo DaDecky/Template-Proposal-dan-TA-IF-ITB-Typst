@@ -4,7 +4,7 @@ Bab ini berisikan studi literatur yang terkait dengan topik persoalan tugas akhi
 
 == Teori dan Konsep Dasar Utama
 
-Uraikan konsep teoritis atau formulasi matematika utama yang menjadi dasar pemecahan masalah tugas akhir keinformatikaan Anda. Pastikan setiap konsep mendasar didukung oleh referensi ilmiah yang valid, misalnya teori kecerdasan buatan @russell2020artificial atau mekanisme atensi @vaswani2017attention.
+Uraikan konsep teoritis atau formulasi matematika utama yang menjadi dasar pemecahan masalah tugas akhir keinformatikaan Anda. Pastikan setiap konsep mendasar didukung oleh referensi ilmiah yang valid, misalnya teori kecerdasan buatan @russell2020artificial atau mekanisme atensi @vaswani2017attention. Untuk merujuk beberapa pustaka sekaligus dalam satu tanda kurung (gaya APA), cukup pisahkan kunci sitasi dengan spasi tanpa tanda titik koma eksplisit, misalnya @vaswani2017attention @russell2020artificial.
 
 Contoh penulisan persamaan matematika:
 $ f(x) = sum_(i=1)^n w_i x_i + b $ <eq:fungsi_bobot>
