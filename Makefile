@@ -45,3 +45,9 @@ help:
 	@echo "  make export      - Konversi bab-bab Typst ke berkas LaTeX (.tex)"
 	@echo "  make test-latex  - Uji build naskah hasil ekspor dengan compiler pdflatex"
 	@echo "  make clean       - Hapus direktori ekspor dan berkas sementara"
+
+.PHONY: proposal ta
+proposal:
+	$(TYPST) compile proposal.typ proposal.pdf
+
+ta: build

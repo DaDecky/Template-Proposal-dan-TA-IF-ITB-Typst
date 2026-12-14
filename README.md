@@ -1,3 +1,12 @@
+## Pilih dokumen
+
+| Dokumen | Sumber dan isi | Perintah | Hasil |
+|---|---|---|---|
+| Proposal IF4091 reguler individu 2026 | [proposal.typ](proposal.typ), [bab proposal](proposal/), [gaya proposal](template/if-proposal.typ) | `make proposal` | [proposal.pdf](proposal.pdf) |
+| Laporan tugas akhir | [main.typ](main.typ), [bab TA](chapters/), [gaya TA](template/if-thesis.typ) | `make ta` atau `make build` | [main.pdf](main.pdf) |
+
+[Acuan Word IF4091](reference/Template-Proposal-IF4091-Reguler-Individu-2026.docx) disertakan tanpa perubahan. Proposal berakhir pada Bab IV Rencana Pelaksanaan, dengan jadwal dan lima risiko beserta mitigasinya. Isi nama dan NIP pembimbing kedua bersamaan bila dibutuhkan. Daftar gambar, tabel, dan lampiran mengikuti isi. Aktifkan daftar singkatan dan istilah melalui parameter di `proposal.typ`. Hapus pemanggilan lampiran bila tidak diperlukan. Ganti contoh isi dan sitasi sebelum menyerahkan dokumen. Kedua jalur menggunakan Liberation Serif. Untuk pemantauan proposal gunakan `typst watch proposal.typ`. Perintah ekspor LaTeX dan petunjuk di bawah berlaku untuk laporan TA.
+
 # ITB Informatics Undergraduate Thesis (Tugas Akhir) Template in Typst
 
 > ⚠️ **DISCLAIMER / WORK IN PROGRESS (WIP)**  
