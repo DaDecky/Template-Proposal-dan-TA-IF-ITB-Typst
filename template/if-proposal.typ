@@ -19,14 +19,15 @@
   set document(title: title, author: author)
   set page(paper: "a4", margin: (left: 4cm, rest: 3cm), numbering: none)
   set text(font: font, size: 12pt, lang: "id")
-  set par(justify: false, leading: 0.68em)
+  set par(justify: false, leading: 0.9em)
   let judul = text(size: 14pt, weight: "bold", upper(title))
   let nama = [
     Oleh\
     #text(size: 14pt, weight: "bold", upper(author))\
-    #text(size: 14pt, weight: "bold")[NIM: #nim]
+    NIM: #nim
   ]
   align(center)[
+    #v(0.5cm)
     #judul
     #v(1fr)
     Disusun sebagai syarat kelulusan mata kuliah\
@@ -34,9 +35,9 @@
     #v(1fr)
     #nama
     #v(1fr)
-    #image("../assets/logo-proposal.png", height: 3.5cm)
+    #image("../assets/logo-itb.jpg", height: 3.5cm)
     #v(1fr)
-    #text(size: 14pt, weight: "bold")[
+    #text(size: 12pt, weight: "bold")[
       PROGRAM STUDI TEKNIK INFORMATIKA\
       SEKOLAH TEKNIK ELEKTRO & INFORMATIKA\
       INSTITUT TEKNOLOGI BANDUNG\
@@ -51,6 +52,7 @@
     NIP. #nip
   ]
   align(center)[
+    #v(0.5cm)
     #judul
     #v(1fr)
     #nama
@@ -111,22 +113,54 @@
   if terms != none { daftar([DAFTAR ISTILAH], terms) }
   set page(numbering: "1")
   counter(page).update(1)
-  set par(justify: true, leading: 0.78em, spacing: 0.82em)
+  set par(justify: true, leading: 1.25em, first-line-indent: (amount: 1.25cm, all: true))
+  show enum: set par(first-line-indent: 0pt)
+  show list: set par(first-line-indent: 0pt)
+  show bibliography: set par(first-line-indent: 0pt, leading: 0.7em, justify: false)
   set heading(numbering: (..ns) => {
     if ns.pos().len() == 1 { "BAB " + numbering("I", ..ns) }
     else { numbering("I.1", ..ns) }
   })
-  show heading.where(level: 1): h => {
-    pagebreak(weak: true)
+  show heading.where(level: 1): it => {
     counter(figure.where(kind: image)).update(0)
     counter(figure.where(kind: table)).update(0)
-    block(sticky: true, below: 1.2em, width: 100%, align(center, text(size: 14pt, weight: "bold")[
-      #if h.numbering != none { counter(heading).display(h.numbering); std.h(0.45em) }
-      #upper(h.body)
-    ]))
+    pagebreak(weak: true)
+    v(1cm)
+    align(center)[
+      #set par(first-line-indent: 0pt)
+      #text(size: 14pt, weight: "bold")[
+        #if it.numbering != none {
+          counter(heading).display(it.numbering)
+          [\ ]
+        }
+        #upper(it.body)
+      ]
+    ]
+    v(1.5em)
   }
-  show heading.where(level: 2): set text(size: 12pt)
-  show heading.where(level: 3): set text(size: 12pt)
+
+  show heading.where(level: 2): it => block(width: 100%, breakable: false, sticky: true, above: 1.5em, below: 1em)[
+    #set par(first-line-indent: 0pt)
+    #text(size: 12pt, weight: "bold")[
+      #if it.numbering != none {
+        counter(heading).display(it.numbering)
+        [ ]
+      }
+      #it.body
+    ]
+  ]
+
+  show heading.where(level: 3): it => block(width: 100%, breakable: false, sticky: true, above: 1.2em, below: 0.8em)[
+    #set par(first-line-indent: 0pt)
+    #text(size: 12pt, weight: "bold")[
+      #if it.numbering != none {
+        counter(heading).display(it.numbering)
+        [ ]
+      }
+      #it.body
+    ]
+  ]
+
   set figure.caption(separator: [. ])
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure(supplement: [Gambar])
@@ -135,7 +169,8 @@
     let ch = counter(heading).get().first()
     numbering("I.1", ch, n)
   })
-  show figure: set par(justify: false, leading: 0.5em)
+  show figure: set par(justify: false, leading: 0.5em, first-line-indent: 0pt)
+  set table(align: left, stroke: 0.5pt)
   show table.cell: set text(size: 10.5pt)
   body
 }
