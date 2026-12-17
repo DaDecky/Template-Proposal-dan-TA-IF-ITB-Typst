@@ -1,15 +1,9 @@
 = Rencana Pelaksanaan
+
+Bab penutup proposal ini menjelaskan rencana pengerjaan tugas akhir serta cara mengantisipasi risiko yang dapat menghambat pelaksanaannya.
+
 == Jadwal
-Uraikan tahapan, ketergantungan, dan keluaran setiap tahap pada @jadwal.
-#figure(table(columns: (1fr, 1fr, 1fr),
-  table.header([*Tahap*], [*Periode*], [*Keluaran*]),
-  [Analisis], [Minggu 1–2], [Kebutuhan pengguna],
-  [Pengembangan], [Minggu 3–10], [Prototipe],
-  [Evaluasi], [Minggu 11–16], [Laporan hasil],
-), caption: [Contoh jadwal pelaksanaan]) <jadwal>
+Cantumkan jadwal pengerjaan tugas akhir. Jelaskan kegiatan yang akan dilakukan pada setiap tahap beserta waktu pelaksanaannya.
+
 == Risiko
-Urutkan lima risiko utama dan tuliskan mitigasi yang dapat dilaksanakan.
-#figure(table(columns: (auto, 1fr, 1fr),
-  table.header([*No.*], [*Risiko*], [*Mitigasi*]),
-  ..range(1, 6).map(n => ([#n], [Uraian risiko], [Rencana mitigasi])).flatten(),
-), caption: [Lima risiko utama dan mitigasinya])
+Uraikan lima risiko terbesar yang mungkin dihadapi selama pengerjaan tugas akhir. Pertimbangkan risiko teknis, kendala operasional, dan keterbatasan metode yang dipilih. Jelaskan tindakan mitigasi untuk setiap risiko.

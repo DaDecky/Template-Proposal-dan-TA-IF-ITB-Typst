@@ -19,6 +19,8 @@ Pastikan `typst fonts` menampilkan `Times New Roman`. Jika font tersedia di fold
 
 ## Mulai dengan proposal IF4091
 
+Contoh judul, panduan Bab I–IV, diagram, tabel MARC-21, daftar pustaka, dan lampiran diadaptasi dari acuan Word. Contoh tiap bagian berdiri sendiri. Ganti semuanya sesuai topik proposal Anda. Nomor gambar dan tabel mengikuti bab secara otomatis. Data prosiding McKusick dan Langley mengikuti [arsip IJCAI](https://www.ijcai.org/proceedings/1991/119).
+
 1. Isi identitas dan judul di [proposal.typ](proposal.typ). Jika ada pembimbing kedua, isi nama dan NIP sekaligus.
 2. Ganti contoh di [proposal/](proposal/) dan sesuaikan sitasi. Bab IV berisi rencana pelaksanaan, jadwal, serta lima risiko dan mitigasinya. Periksa hasilnya dengan [acuan Word IF4091 reguler individu 2026](reference/Template-Proposal-IF4091-Reguler-Individu-2026.docx).
 3. Hapus baris `#lampiran(include "proposal/lampiran.typ")` jika lampiran tidak diperlukan. Daftar lampiran, gambar, dan tabel mengikuti isi. Parameter `abbreviations` dan `terms` mengaktifkan daftar singkatan dan istilah.

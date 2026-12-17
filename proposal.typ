@@ -1,7 +1,7 @@
 #import "template/if-proposal.typ": if-proposal, lampiran
 
 #show: if-proposal.with(
-  title: "<Judul proposal tugas akhir>",
+  title: "<Contoh judul: Perancangan Antarmuka Sistem Informasi di Puskesmas Daerah Pedesaan Menggunakan User Centered Design>",
   author: "<Nama mahasiswa>",
   nim: "<NIM mahasiswa>",
   advisor1: "<Nama pembimbing I>",
@@ -10,7 +10,7 @@
   advisor2: none,
   nip2: none,
   date: "<Tanggal pengesahan>",
-  month-year: "<Bulan Tahun>",
+  month-year: "<Bulan> <Tahun>",
   // abbreviations: [API ...],
   // terms: [Istilah ...],
 )
