@@ -31,8 +31,8 @@ def main():
     if os.path.exists(bib_src):
         shutil.copy2(bib_src, os.path.join(export_dir, "references.bib"))
 
-    # 2. Extract metadata from main.typ
-    main_typ_path = os.path.join(root_dir, "main.typ")
+    # 2. Extract metadata from ta.typ
+    ta_typ_path = os.path.join(root_dir, "ta.typ")
     metadata = {
         "title": "<JUDUL TUGAS AKHIR>",
         "title_en": "<ENGLISH THESIS TITLE>",
@@ -51,8 +51,8 @@ def main():
         "preface": "",
     }
 
-    if os.path.exists(main_typ_path):
-        with open(main_typ_path, "r", encoding="utf-8") as f:
+    if os.path.exists(ta_typ_path):
+        with open(ta_typ_path, "r", encoding="utf-8") as f:
             content = f.read()
 
         def extract_str(field):

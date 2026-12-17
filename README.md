@@ -1,113 +1,102 @@
-# ITB Informatics Undergraduate Thesis (Tugas Akhir) Template in Typst
+# Template Typst untuk Proposal dan Tugas Akhir Informatika ITB
 
-> ⚠️ **DISCLAIMER / WORK IN PROGRESS (WIP)**  
-> Template ini masih dalam tahap **pengembangan aktif (Work in Progress)** dan merupakan proyek eksperimental independen untuk mahasiswa Teknik Informatika STEI ITB.  
-> 
-> Beberapa bagian tata letak, fungsi penomoran, atau alur ekspor ke LaTeX mungkin masih memiliki kekurangan atau sewaktu-waktu mengalami *breaking change*. Selalu periksa kembali dokumen hasil kompilasi PDF dengan pedoman penulisan resmi program studi.  
-> 
-> 💡 **Feel Free to Contribute!**  
-> Jika Anda menemukan bug, anomali formatting, atau memiliki ide perbaikan (tata letak, sitasi, maupun skrip ekspor), silakan buat **Pull Request (PR)** atau buka **Issue**. Kontribusi dari teman-teman mahasiswa dan alumni sangat diapresiasi!
+> [!WARNING]
+> **Work in Progress (WIP)**<br>
+> Template ini merupakan proyek independen mahasiswa Teknik Informatika STEI ITB dan masih dalam pengembangan aktif. Tata letak dan penomoran dapat berubah. Sebelum mengumpulkan naskah, periksa kembali PDF Anda dengan acuan mata kuliah dan arahan dosen.
 
----
-
-Template Typst untuk penyusunan **Laporan Tugas Akhir (TA) Program Studi Sarjana Teknik Informatika**, Sekolah Teknik Elektro dan Informatika (STEI), Institut Teknologi Bandung (ITB).
-
-Template ini dirancang agar:
-1. **Performa Tinggi**: Menggunakan engine Typst (berbasis Rust) dengan kompilasi cepat (~10-30 ms pada live reload) dan sintaks bersih.
-2. **Sesuai Pedoman Resmi TA IF ITB**: Mengacu langsung pada berkas acuan resmi `reference/Pedoman Penulisan Laporan TA-2024.pdf`:
-   - Margin format 4-3-3-3 (Kiri 4 cm, Atas 3 cm, Kanan 3 cm, Bawah 3 cm).
-   - Tipografi Times New Roman 12 pt, spasi 1.5 baris, perataan rata kanan-kiri (*justified*).
-   - Format penomoran judul bab baku: `BAB I PENDAHULUAN`, subbab `I.1`, subsubbab `I.1.1`.
-   - Penomoran gambar, tabel, dan persamaan berbasis bab (`Gambar X.Y`, `Tabel X.Y`, `(X.Y)`) serta lampiran (`Gambar A.Y`, `Tabel A.Y`).
-   - Format Daftar Gambar dan Daftar Tabel rapi dengan perataan rata kiri dan *hanging indent*.
-   - Lambang Ganesha ITB tepat 3.5 cm pada sampul luar.
-   - Halaman depan (Abstrak, Kata Pengantar, Daftar Isi, Daftar Gambar, Daftar Tabel) bernomor Romawi kecil (`iii` dst.), bagian bab bernomor Arab (`1`, `2`, dst.).
-   - Struktur 5 bab baku IF ITB:
-     * BAB I: Pendahuluan (6 subbab wajib: Latar Belakang, Rumusan Masalah, Tujuan, Batasan Masalah, Metodologi, Sistematika Pembahasan).
-     * BAB II: Studi Literatur.
-     * BAB III: Analisis dan Perancangan Solusi.
-     * BAB IV: Implementasi dan Evaluasi.
-     * BAB V: Kesimpulan dan Saran.
-3. **[TODO / Eksperimental] Konversi ke LaTeX Otomatis**: Mendukung ekspor otomatis bab-bab naskah ke format LaTeX (`.tex`) menggunakan skrip bawaan (`./export-to-latex.sh`). Fitur ini masih dalam tahap penyempurnaan aktif (WIP).
+> [!TIP]
+> **Feel free to contribute!**<br>
+> Teman-teman mahasiswa dan alumni dipersilakan [membuka issue](https://github.com/DaDecky/Template-Proposal-dan-TA-IF-ITB-Typst/issues/new) atau mengirim pull request. Jika ada perbedaan format, sertakan contoh halaman dan bagian acuan yang relevan agar kami mudah memeriksanya.
 
 ---
 
-## Struktur Folder
+Template ini membantu mahasiswa Program Studi Sarjana Teknik Informatika ITB menyusun **Proposal Tugas Akhir IF4091** dan **Laporan Tugas Akhir** menggunakan [Typst](https://typst.app/). Keduanya memiliki berkas utama dan folder bab terpisah sehingga Anda dapat menyimpan proposal saat mulai menulis laporan.
 
-```text
-.
-├── main.typ                  # Berkas dokumen utama (metadata & pemanggilan bab)
-├── main.pdf                  # Pratinjau PDF hasil kompilasi
-├── export-to-latex.sh        # Skrip otomatis ekspor Typst ke LaTeX (.tex)
-├── template/
-│   └── if-thesis.typ         # Tata letak, halaman muka, & aturan format IF ITB
-├── chapters/                 # Berkas isi naskah per bab
-│   ├── 01-pendahuluan.typ
-│   ├── 02-studi-literatur.typ
-│   ├── 03-analisis-perancangan.typ
-│   ├── 04-implementasi-evaluasi.typ
-│   └── 05-kesimpulan-saran.typ
-├── assets/
-│   └── logo-itb.jpg          # Lambang resmi Ganesha ITB (tinggi 3.5 cm)
-├── reference/
-│   └── Pedoman Penulisan Laporan TA-2024.pdf # Dokumen acuan resmi IF ITB
-└── .vscode/
-    └── settings.json         # Konfigurasi auto-export PDF di VSCode (Tinymist)
+**[Lihat contoh proposal (PDF)](proposal.pdf)** · [Unduh acuan Word IF4091 reguler individu 2026](reference/Template-Proposal-IF4091-Reguler-Individu-2026.docx)
+
+## Template Proposal IF4091
+
+Contoh proposal mengikuti susunan dokumen Word dari mata kuliah Penyusunan Proposal. Template menyediakan halaman sampul, lembar pengesahan untuk satu atau dua pembimbing, daftar isi, dan daftar pustaka bergaya APA. Nomor gambar dan tabel mengikuti bab secara otomatis.
+
+| Bab | Isi | Berkas |
+|---|---|---|
+| I. Pendahuluan | Latar belakang, rumusan masalah, tujuan dan ukuran keberhasilan, batasan masalah, serta metodologi | [01-pendahuluan.typ](proposal/01-pendahuluan.typ) |
+| II. Kajian Pustaka | Contoh subbab, sitasi, gambar, tabel, dan rujukan silang | [02-kajian-pustaka.typ](proposal/02-kajian-pustaka.typ) |
+| III. Analisis Masalah dan Rancangan Solusi | Analisis masalah, alternatif solusi, dan alasan pemilihan rancangan | [03-rancangan.typ](proposal/03-rancangan.typ) |
+| IV. Rencana Pelaksanaan | Jadwal pengerjaan, lima risiko utama, dan rencana mitigasi | [04-rencana.typ](proposal/04-rencana.typ) |
+
+## Cara Menggunakan
+
+### 1. Siapkan Typst dan periksa font
+
+Unduh atau klon repositori ini. Untuk kompilasi lokal, [pasang Typst](https://github.com/typst/typst#installation), lalu jalankan perintah berikut di terminal.
+
+```sh
+typst fonts
 ```
 
----
+Jika **Times New Roman** muncul dalam daftar, Anda sudah bisa melanjutkan. Typst membaca font yang tersedia di komputer secara otomatis. Berkas font tidak disertakan dalam repositori.
 
-## Cara Penggunaan
+<details>
+<summary>Bagaimana jika Times New Roman tidak terdeteksi?</summary>
 
-### 1. Prasyarat
-Pastikan `typst` dan `pandoc` sudah terpasang.
+Jika Anda sudah memiliki berkas font (.ttf), Anda bisa langsung memberi tahu Typst lokasi foldernya tanpa memasang font ke sistem. Ganti `/lokasi/font` dengan folder yang berisi berkas font Anda.
 
-### 2. Mengisi Data Dokumen
-Buka berkas `main.typ`, lalu sesuaikan parameter pada blok berikut:
+```sh
+typst compile --font-path "/lokasi/font" proposal.typ
+```
+
+Anda juga dapat memasang Times New Roman dari sumber berlisensi melalui pengelola font sistem operasi, lalu membuka ulang editor dan memeriksa kembali `typst fonts`.
+
+Jika muncul peringatan `unknown font family`, PDF mungkin tetap dibuat dengan font pengganti. Periksa kembali tata letaknya sebelum mengumpulkan proposal.
+
+</details>
+
+### 2. Isi identitas dan judul
+
+Buka [proposal.typ](proposal.typ) dan sesuaikan data pada blok berikut.
+
 ```typst
-#show: if-thesis.with(
-  title: "JUDUL TUGAS AKHIR ANDA",
-  title-en: "YOUR THESIS TITLE IN ENGLISH",
-  author: "NAMA LENGKAP",
+#show: if-proposal.with(
+  title: "Judul Proposal Tugas Akhir",
+  author: "Nama Mahasiswa",
   nim: "135XXXXX",
   advisor1: "Nama Pembimbing I, Gelar",
   nip1: "NIP Pembimbing I",
-  advisor2: none, // Isi jika ada pembimbing kedua
+  advisor2: none,
   nip2: none,
   date: "Tanggal Pengesahan",
   month-year: "Bulan Tahun",
-  ...
 )
 ```
 
-### 3. Kompilasi PDF
-- **Kompilasi Manual**:
-  ```bash
-  typst compile main.typ main.pdf
-  ```
-- **Kompilasi Otomatis (Watch Mode / Live Reload)**:
-  ```bash
-  typst watch main.typ
-  ```
-  Setiap kali berkas `.typ` disimpan, berkas `main.pdf` akan langsung diperbarui.
+Jika ada pembimbing kedua, isi `advisor2` dan `nip2` dengan nama dan NIP dalam tanda petik. Lembar pengesahan akan menyesuaikan secara otomatis.
 
-- **Di VSCode / Cursor (Alur Menulis & Live Preview)**:
-  1. Pasang ekstensi **Tinymist Typst** (`myriad-dreamin.tinymist`).
-  2. Buka berkas `main.typ`, lalu buka live preview (klik ikon **Show Typst Preview** di pojok kanan atas editor).
-  3. Buka dan sunting berkas bab yang ingin dikerjakan di dalam folder `chapters/` (misalnya `01-pendahuluan.typ`). Pratinjau di samping akan tetap terkunci (*pinned*) menampilkan naskah laporan utuh secara *live*.
-  4. Setiap kali berkas disimpan (`Ctrl + S`), berkas `main.pdf` akan otomatis diekspor dan diperbarui.
+### 3. Tulis isi proposal
+
+- Ganti panduan dan contoh di folder [proposal/](proposal/) dengan naskah Anda. Pengaturan tata letak tersimpan di [template/if-proposal.typ](template/if-proposal.typ).
+- Tambahkan referensi ke [references.bib](references.bib). Misalnya, tulis `@mitchell1997learning` untuk mengutip buku contoh di Bab II.
+- Sesuaikan [lampiran](proposal/lampiran.typ) atau hapus baris `#lampiran(include "proposal/lampiran.typ")` dari `proposal.typ` jika tidak diperlukan.
+- Daftar gambar, tabel, dan lampiran mengikuti isi naskah. Untuk menambahkan daftar singkatan atau istilah, aktifkan parameter `abbreviations` atau `terms` di `proposal.typ`.
+
+### 4. Buat PDF dan lihat pratinjau
+
+Jalankan salah satu perintah berikut dari direktori utama repositori.
+
+| Tujuan | Perintah |
+|---|---|
+| Membuat atau memperbarui `proposal.pdf` | `typst compile proposal.typ` |
+| Memperbarui PDF setiap kali berkas disimpan | `typst watch proposal.typ` |
+| Membuat PDF dengan Make | `make proposal` |
+
+Jika menggunakan VS Code atau Cursor, pasang ekstensi [Tinymist](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist). Buka `proposal.typ`, lalu pilih **Show Typst Preview** agar Anda dapat melihat proposal lengkap sambil menyunting tiap bab.
 
 ---
 
-## Ekspor ke Format LaTeX (Eksperimental / WIP)
+## Laporan Tugas Akhir
 
-> ⚠️ **Catatan / TODO**: Fitur ekspor otomatis ke LaTeX ini masih bersifat **eksperimental (Work in Progress)** dan terus disempurnakan. Hasil konversi mungkin memerlukan penyesuaian manual terutama pada macro khusus, tabel kompleks, atau pemformatan sitasi sebelum dikompilasi dengan pdflatex.
+Untuk mulai menulis laporan, isi [ta.typ](ta.typ) dan sesuaikan bab di [chapters/](chapters/). Jalankan `typst compile ta.typ` atau `make ta` untuk menghasilkan [ta.pdf](ta.pdf). Perintah `make` tanpa target dan `make build` juga menyusun laporan TA.
 
-Jika sewaktu-waktu naskah ingin dialihkan atau dimasukkan ke template LaTeX resmi ITB, jalankan:
-```bash
-./export-to-latex.sh
-```
-Skrip akan mengonversi semua bab di dalam folder `chapters/*.typ` menjadi berkas LaTeX (`.tex`) di dalam folder `latex-export/`:
-- `= Pendahuluan` otomatis menjadi `\chapter{Pendahuluan}`
-- `== Latar Belakang` otomatis menjadi `\section{Latar Belakang}`
-- Formula matematika, tabel, dan daftar terkonversi ke sintaks LaTeX standar.
+[Contoh laporan TA (PDF)](ta.pdf) · [Pedoman Penulisan Laporan TA 2024](reference/Pedoman%20Penulisan%20Laporan%20TA-2024.pdf)
+
+Ekspor LaTeX untuk laporan TA masih eksperimental. Perintah `make export` memerlukan Pandoc dan pdfLaTeX. Periksa kembali hasil konversi di `latex-export/`, terutama tabel, persamaan, dan sitasi.

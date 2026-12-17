@@ -1,13 +1,13 @@
 .PHONY: all build watch export test-latex clean help
 
 TYPST := typst
-MAIN_SRC := main.typ
-MAIN_PDF := main.pdf
+MAIN_SRC := ta.typ
+MAIN_PDF := ta.pdf
 
 # Default target: compile Typst to PDF
 all: build
 
-## build       : Mengompilasi naskah Typst menjadi berkas PDF (main.pdf)
+## build       : Mengompilasi naskah Typst menjadi berkas PDF (ta.pdf)
 build:
 	@echo "==> Mengompilasi $(MAIN_SRC) -> $(MAIN_PDF)..."
 	$(TYPST) compile $(MAIN_SRC) $(MAIN_PDF)
@@ -39,9 +39,17 @@ clean:
 
 ## help        : Menampilkan panduan penggunaan perintah make
 help:
-	@echo "Panduan Perintah Makefile Tugas Akhir IF ITB (Typst):"
-	@echo "  make build       - Kompilasi berkas Typst ke main.pdf"
+	@echo "Template Proposal dan Laporan TA IF ITB (Typst)"
+	@echo "  make proposal    - Kompilasi proposal IF4091 ke proposal.pdf"
+	@echo "  make ta          - Kompilasi laporan TA ke ta.pdf (sama dengan make build)"
+	@echo "  make build       - Kompilasi berkas Typst ke ta.pdf"
 	@echo "  make watch       - Pantau perubahan berkas dan auto-compile secara live"
 	@echo "  make export      - Konversi bab-bab Typst ke berkas LaTeX (.tex)"
 	@echo "  make test-latex  - Uji build naskah hasil ekspor dengan compiler pdflatex"
 	@echo "  make clean       - Hapus direktori ekspor dan berkas sementara"
+
+.PHONY: proposal ta
+proposal:
+	$(TYPST) compile proposal.typ proposal.pdf
+
+ta: build
