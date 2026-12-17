@@ -13,7 +13,7 @@
   title: "<Judul proposal>", author: "<Nama mahasiswa>", nim: "<NIM>",
   advisor1: "<Nama pembimbing>", nip1: "<NIP pembimbing>",
   advisor2: none, nip2: none, date: "........................", month-year: "<Bulan Tahun>",
-  abbreviations: none, terms: none, font: "Liberation Serif", body,
+  abbreviations: none, terms: none, font: "Times New Roman", body,
 ) = {
   assert((advisor2 == none) == (nip2 == none), message: "Lengkapi nama dan NIP pembimbing II.")
   set document(title: title, author: author)

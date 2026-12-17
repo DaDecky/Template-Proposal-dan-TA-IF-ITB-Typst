@@ -93,7 +93,7 @@
   keywords-en: (),
   preface: none,
   glossary: none,
-  font: "Liberation Serif",
+  font: "Times New Roman",
   body
 ) = {
   // --- 1. Pengaturan Kertas & Batas Margin (Standar ITB: Kiri 4cm, Atas 3cm, Kanan 3cm, Bawah 3cm) ---

@@ -5,11 +5,17 @@
 | Dokumen | Sumber dan isi | Perintah | Hasil |
 |---|---|---|---|
 | Proposal IF4091 reguler individu 2026 | [proposal.typ](proposal.typ), [bab proposal](proposal/), [gaya proposal](template/if-proposal.typ) | `make proposal` | [proposal.pdf](proposal.pdf) |
-| Laporan tugas akhir | [main.typ](main.typ), [bab TA](chapters/), [gaya TA](template/if-thesis.typ) | `make ta` atau `make build` | [main.pdf](main.pdf) |
+| Laporan tugas akhir | [ta.typ](ta.typ), [bab TA](chapters/), [gaya TA](template/if-thesis.typ) | `make ta` atau `make build` | [ta.pdf](ta.pdf) |
 
 Kedua dokumen memakai berkas bab dan PDF terpisah. Keduanya berbagi aset dan basis data pustaka `references.bib`. Perintah `make` tanpa target tetap menyusun laporan TA agar alur lama tetap berjalan.
 
-Untuk membuat PDF, pasang Typst dan font Liberation Serif. Jika tidak menggunakan Make, jalankan `typst compile proposal.typ` atau `typst compile main.typ`. Pandoc hanya diperlukan untuk ekspor LaTeX laporan TA.
+Untuk membuat PDF, pasang Typst dan font Times New Roman. Jika tidak menggunakan Make, jalankan `typst compile proposal.typ` atau `typst compile ta.typ`. Pandoc hanya diperlukan untuk ekspor LaTeX laporan TA.
+
+### Font untuk kedua dokumen
+
+Acuan Word IF4091 menggunakan Times New Roman sebagai font bawaan. Pedoman TA 2024 menetapkan Times New Roman pada sampul dan memperbolehkan beberapa font untuk isi. Kedua template memakai Times New Roman secara konsisten. Berkas font tidak disertakan.
+
+Pastikan `typst fonts` menampilkan `Times New Roman`. Jika font tersedia di folder terpisah, gunakan `typst compile --font-path /lokasi/font proposal.typ` atau atur `TYPST_FONT_PATHS` saat menjalankan Make. Jika Typst menampilkan peringatan `unknown font family`, periksa font sebelum menyerahkan PDF. Untuk draf, Anda dapat menambahkan `font: "Liberation Serif",` di blok `#show` bila font tersebut tersedia.
 
 ## Mulai dengan proposal IF4091
 
@@ -20,7 +26,9 @@ Untuk membuat PDF, pasang Typst dan font Liberation Serif. Jika tidak menggunaka
 
 ## Melanjutkan ke laporan TA
 
-Pertahankan berkas proposal. Isi identitas di [main.typ](main.typ) dan pindahkan materi yang masih relevan ke [chapters/](chapters/). Tulis implementasi dan evaluasi di Bab IV, lalu kesimpulan dan saran di Bab V. Jalankan `make ta`. Periksa kembali pedoman yang berlaku pada semester pengerjaan TA.
+Nama sumber dan keluaran Typst untuk laporan berubah dari `main.typ` dan `main.pdf` menjadi `ta.typ` dan `ta.pdf`. Sesuaikan perintah kompilasi atau konfigurasi editor yang masih merujuk nama lama. Ekspor LaTeX tetap memakai `latex-export/main.tex` dan `latex-export/main.pdf`.
+
+Pertahankan berkas proposal. Isi identitas di [ta.typ](ta.typ) dan pindahkan materi yang masih relevan ke [chapters/](chapters/). Tulis implementasi dan evaluasi di Bab IV, lalu kesimpulan dan saran di Bab V. Jalankan `make ta`. Periksa kembali pedoman yang berlaku pada semester pengerjaan TA.
 
 > ⚠️ **DISCLAIMER / WORK IN PROGRESS (WIP)**  
 > Template ini masih dalam tahap **pengembangan aktif (Work in Progress)** dan merupakan proyek eksperimental independen untuk mahasiswa Teknik Informatika STEI ITB.  
@@ -38,7 +46,7 @@ Template ini dirancang agar:
 1. **Performa Tinggi**: Menggunakan engine Typst (berbasis Rust) dengan kompilasi cepat (~10-30 ms pada live reload) dan sintaks bersih.
 2. **Sesuai Pedoman Resmi TA IF ITB**: Mengacu langsung pada berkas acuan resmi `reference/Pedoman Penulisan Laporan TA-2024.pdf`:
    - Margin format 4-3-3-3 (Kiri 4 cm, Atas 3 cm, Kanan 3 cm, Bawah 3 cm).
-   - Font bawaan Liberation Serif 12 pt, spasi 1.5 baris, perataan rata kanan-kiri (*justified*).
+   - Font bawaan Times New Roman 12 pt, spasi 1.5 baris, perataan rata kanan-kiri (*justified*).
    - Format penomoran judul bab baku: `BAB I PENDAHULUAN`, subbab `I.1`, subsubbab `I.1.1`.
    - Penomoran gambar, tabel, dan persamaan berbasis bab (`Gambar X.Y`, `Tabel X.Y`, `(X.Y)`) serta lampiran (`Gambar A.Y`, `Tabel A.Y`).
    - Format Daftar Gambar dan Daftar Tabel rapi dengan perataan rata kiri dan *hanging indent*.
@@ -58,8 +66,8 @@ Template ini dirancang agar:
 
 ```text
 .
-├── main.typ                  # Berkas dokumen utama (metadata & pemanggilan bab)
-├── main.pdf                  # Pratinjau PDF hasil kompilasi
+├── ta.typ                  # Berkas dokumen utama (metadata & pemanggilan bab)
+├── ta.pdf                  # Pratinjau PDF hasil kompilasi
 ├── export-to-latex.sh        # Skrip otomatis ekspor Typst ke LaTeX (.tex)
 ├── template/
 │   └── if-thesis.typ         # Tata letak, halaman muka, & aturan format IF ITB
@@ -82,10 +90,10 @@ Template ini dirancang agar:
 ## Cara menggunakan template laporan TA
 
 ### 1. Prasyarat
-Pastikan Typst dan Liberation Serif sudah terpasang.
+Pastikan Typst dan Times New Roman sudah terpasang.
 
 ### 2. Mengisi Data Dokumen
-Buka berkas `main.typ`, lalu sesuaikan parameter pada blok berikut:
+Buka berkas `ta.typ`, lalu sesuaikan parameter pada blok berikut:
 ```typst
 #show: if-thesis.with(
   title: "JUDUL TUGAS AKHIR ANDA",
@@ -105,19 +113,19 @@ Buka berkas `main.typ`, lalu sesuaikan parameter pada blok berikut:
 ### 3. Kompilasi PDF
 - **Kompilasi Manual**:
   ```bash
-  typst compile main.typ main.pdf
+  typst compile ta.typ ta.pdf
   ```
 - **Kompilasi Otomatis (Watch Mode / Live Reload)**:
   ```bash
-  typst watch main.typ
+  typst watch ta.typ
   ```
-  Setiap kali berkas `.typ` disimpan, berkas `main.pdf` akan langsung diperbarui.
+  Setiap kali berkas `.typ` disimpan, berkas `ta.pdf` akan langsung diperbarui.
 
 - **Di VSCode / Cursor (Alur Menulis & Live Preview)**:
   1. Pasang ekstensi **Tinymist Typst** (`myriad-dreamin.tinymist`).
-  2. Buka berkas `main.typ`, lalu buka live preview (klik ikon **Show Typst Preview** di pojok kanan atas editor).
+  2. Buka berkas `ta.typ`, lalu buka live preview (klik ikon **Show Typst Preview** di pojok kanan atas editor).
   3. Buka dan sunting berkas bab yang ingin dikerjakan di dalam folder `chapters/` (misalnya `01-pendahuluan.typ`). Pratinjau di samping akan tetap terkunci (*pinned*) menampilkan naskah laporan utuh secara *live*.
-  4. Setiap kali berkas disimpan (`Ctrl + S`), berkas `main.pdf` akan otomatis diekspor dan diperbarui.
+  4. Setiap kali berkas disimpan (`Ctrl + S`), berkas `ta.pdf` akan otomatis diekspor dan diperbarui.
 
 ---
 
