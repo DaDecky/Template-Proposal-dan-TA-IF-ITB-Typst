@@ -39,7 +39,9 @@ clean:
 
 ## help        : Menampilkan panduan penggunaan perintah make
 help:
-	@echo "Panduan Perintah Makefile Tugas Akhir IF ITB (Typst):"
+	@echo "Template Proposal dan Laporan TA IF ITB (Typst)"
+	@echo "  make proposal    - Kompilasi proposal IF4091 ke proposal.pdf"
+	@echo "  make ta          - Kompilasi laporan TA ke main.pdf (sama dengan make build)"
 	@echo "  make build       - Kompilasi berkas Typst ke main.pdf"
 	@echo "  make watch       - Pantau perubahan berkas dan auto-compile secara live"
 	@echo "  make export      - Konversi bab-bab Typst ke berkas LaTeX (.tex)"

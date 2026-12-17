@@ -1,3 +1,5 @@
+# Template Typst untuk Proposal IF4091 dan Laporan Tugas Akhir IF ITB
+
 ## Pilih dokumen
 
 | Dokumen | Sumber dan isi | Perintah | Hasil |
@@ -5,9 +7,20 @@
 | Proposal IF4091 reguler individu 2026 | [proposal.typ](proposal.typ), [bab proposal](proposal/), [gaya proposal](template/if-proposal.typ) | `make proposal` | [proposal.pdf](proposal.pdf) |
 | Laporan tugas akhir | [main.typ](main.typ), [bab TA](chapters/), [gaya TA](template/if-thesis.typ) | `make ta` atau `make build` | [main.pdf](main.pdf) |
 
-[Acuan Word IF4091](reference/Template-Proposal-IF4091-Reguler-Individu-2026.docx) disertakan tanpa perubahan. Proposal berakhir pada Bab IV Rencana Pelaksanaan, dengan jadwal dan lima risiko beserta mitigasinya. Isi nama dan NIP pembimbing kedua bersamaan bila dibutuhkan. Daftar gambar, tabel, dan lampiran mengikuti isi. Aktifkan daftar singkatan dan istilah melalui parameter di `proposal.typ`. Hapus pemanggilan lampiran bila tidak diperlukan. Ganti contoh isi dan sitasi sebelum menyerahkan dokumen. Kedua jalur menggunakan Liberation Serif. Untuk pemantauan proposal gunakan `typst watch proposal.typ`. Perintah ekspor LaTeX dan petunjuk di bawah berlaku untuk laporan TA.
+Kedua dokumen memakai berkas bab dan PDF terpisah. Keduanya berbagi aset dan basis data pustaka `references.bib`. Perintah `make` tanpa target tetap menyusun laporan TA agar alur lama tetap berjalan.
 
-# ITB Informatics Undergraduate Thesis (Tugas Akhir) Template in Typst
+Untuk membuat PDF, pasang Typst dan font Liberation Serif. Jika tidak menggunakan Make, jalankan `typst compile proposal.typ` atau `typst compile main.typ`. Pandoc hanya diperlukan untuk ekspor LaTeX laporan TA.
+
+## Mulai dengan proposal IF4091
+
+1. Isi identitas dan judul di [proposal.typ](proposal.typ). Jika ada pembimbing kedua, isi nama dan NIP sekaligus.
+2. Ganti contoh di [proposal/](proposal/) dan sesuaikan sitasi. Bab IV berisi rencana pelaksanaan, jadwal, serta lima risiko dan mitigasinya. Periksa hasilnya dengan [acuan Word IF4091 reguler individu 2026](reference/Template-Proposal-IF4091-Reguler-Individu-2026.docx).
+3. Hapus baris `#lampiran(include "proposal/lampiran.typ")` jika lampiran tidak diperlukan. Daftar lampiran, gambar, dan tabel mengikuti isi. Parameter `abbreviations` dan `terms` mengaktifkan daftar singkatan dan istilah.
+4. Jalankan `make proposal` atau `typst watch proposal.typ`. Di Tinymist, buka pratinjau dari `proposal.typ`.
+
+## Melanjutkan ke laporan TA
+
+Pertahankan berkas proposal. Isi identitas di [main.typ](main.typ) dan pindahkan materi yang masih relevan ke [chapters/](chapters/). Tulis implementasi dan evaluasi di Bab IV, lalu kesimpulan dan saran di Bab V. Jalankan `make ta`. Periksa kembali pedoman yang berlaku pada semester pengerjaan TA.
 
 > ⚠️ **DISCLAIMER / WORK IN PROGRESS (WIP)**  
 > Template ini masih dalam tahap **pengembangan aktif (Work in Progress)** dan merupakan proyek eksperimental independen untuk mahasiswa Teknik Informatika STEI ITB.  
@@ -25,7 +38,7 @@ Template ini dirancang agar:
 1. **Performa Tinggi**: Menggunakan engine Typst (berbasis Rust) dengan kompilasi cepat (~10-30 ms pada live reload) dan sintaks bersih.
 2. **Sesuai Pedoman Resmi TA IF ITB**: Mengacu langsung pada berkas acuan resmi `reference/Pedoman Penulisan Laporan TA-2024.pdf`:
    - Margin format 4-3-3-3 (Kiri 4 cm, Atas 3 cm, Kanan 3 cm, Bawah 3 cm).
-   - Tipografi Times New Roman 12 pt, spasi 1.5 baris, perataan rata kanan-kiri (*justified*).
+   - Font bawaan Liberation Serif 12 pt, spasi 1.5 baris, perataan rata kanan-kiri (*justified*).
    - Format penomoran judul bab baku: `BAB I PENDAHULUAN`, subbab `I.1`, subsubbab `I.1.1`.
    - Penomoran gambar, tabel, dan persamaan berbasis bab (`Gambar X.Y`, `Tabel X.Y`, `(X.Y)`) serta lampiran (`Gambar A.Y`, `Tabel A.Y`).
    - Format Daftar Gambar dan Daftar Tabel rapi dengan perataan rata kiri dan *hanging indent*.
@@ -41,7 +54,7 @@ Template ini dirancang agar:
 
 ---
 
-## Struktur Folder
+## Struktur folder laporan TA
 
 ```text
 .
@@ -66,10 +79,10 @@ Template ini dirancang agar:
 
 ---
 
-## Cara Penggunaan
+## Cara menggunakan template laporan TA
 
 ### 1. Prasyarat
-Pastikan `typst` dan `pandoc` sudah terpasang.
+Pastikan Typst dan Liberation Serif sudah terpasang.
 
 ### 2. Mengisi Data Dokumen
 Buka berkas `main.typ`, lalu sesuaikan parameter pada blok berikut:
