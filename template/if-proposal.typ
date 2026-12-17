@@ -17,34 +17,33 @@
 ) = {
   assert((advisor2 == none) == (nip2 == none), message: "Lengkapi nama dan NIP pembimbing II.")
   set document(title: title, author: author)
-  set page(paper: "a4", margin: (left: 4cm, rest: 3cm), numbering: none)
+  set page(paper: "a4", margin: (x: 3.175cm, y: 2.54cm), numbering: none)
   set text(font: font, size: 12pt, lang: "id")
   set par(justify: false, leading: 0.9em)
   let judul = text(size: 14pt, weight: "bold", upper(title))
   let nama = [
-    Oleh\
+    *Oleh*\
     #text(size: 14pt, weight: "bold", upper(author))\
-    NIM: #nim
+    #text(size: 14pt, weight: "bold")[NIM: #nim]
   ]
   align(center)[
-    #v(0.5cm)
     #judul
     #v(1fr)
-    Disusun sebagai syarat kelulusan mata kuliah\
-    IF4091/Penyusunan Proposal
+    *Disusun sebagai syarat kelulusan mata kuliah*\
+    *IF4091/Penyusunan Proposal*
     #v(1fr)
     #nama
     #v(1fr)
     #image("../assets/logo-itb.jpg", height: 3.5cm)
     #v(1fr)
-    #text(size: 12pt, weight: "bold")[
+    #text(size: 14pt, weight: "bold")[
       PROGRAM STUDI TEKNIK INFORMATIKA\
       SEKOLAH TEKNIK ELEKTRO & INFORMATIKA\
       INSTITUT TEKNOLOGI BANDUNG\
       #month-year
     ]
   ]
-  pagebreak()
+  set page(margin: (left: 4cm, rest: 3cm))
   let tanda(label, person, nip) = align(center)[
     #label,
     #v(2.6cm)
@@ -57,7 +56,7 @@
     #v(1fr)
     #nama
     #v(0.7cm)
-    Program Studi Teknik Informatika\
+    #text(size: 14pt, weight: "bold")[Program Studi Teknik Informatika]\
     Sekolah Teknik Elektro dan Informatika\
     Institut Teknologi Bandung
     #v(1fr)
@@ -113,9 +112,7 @@
   if terms != none { daftar([DAFTAR ISTILAH], terms) }
   set page(numbering: "1")
   counter(page).update(1)
-  set par(justify: true, leading: 1.25em, first-line-indent: (amount: 1.25cm, all: true))
-  show enum: set par(first-line-indent: 0pt)
-  show list: set par(first-line-indent: 0pt)
+  set par(justify: true, leading: 1.25em, first-line-indent: 0pt, spacing: 1.25em + 6pt)
   show bibliography: set par(first-line-indent: 0pt, leading: 0.7em, justify: false)
   set heading(numbering: (..ns) => {
     if ns.pos().len() == 1 { "BAB " + numbering("I", ..ns) }

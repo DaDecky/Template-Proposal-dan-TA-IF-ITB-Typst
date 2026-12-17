@@ -17,7 +17,7 @@ Gunakan subbab ini untuk membahas topik yang lebih khusus. Misalnya, bandingkan 
 
   @retorik menunjukkan tahapan konstruksi koleksi retorik kalimat.
   #figure(
-    image("../assets/retorik-kalimat.png", width: 8cm),
+    image("../assets/retorik-kalimat.png", width: 9.68375cm),
     caption: [Tahapan konstruksi koleksi retorik kalimat],
   ) <retorik>
 ]
