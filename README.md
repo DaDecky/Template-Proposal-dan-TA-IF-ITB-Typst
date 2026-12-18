@@ -3,6 +3,8 @@
 > [!WARNING]
 > **Work in Progress (WIP)**<br>
 > Template ini merupakan proyek independen mahasiswa Teknik Informatika STEI ITB dan masih dalam pengembangan aktif. Tata letak dan penomoran dapat berubah. Sebelum mengumpulkan naskah, periksa kembali PDF Anda dengan acuan mata kuliah dan arahan dosen.
+>
+> **Khusus laporan TA**, format dan susunan bab mungkin belum sesuai dengan ketentuan tahun akademik 2026/2027. Kami masih menunggu template resmi untuk tahun akademik tersebut.
 
 > [!TIP]
 > **Feel free to contribute!**<br>
